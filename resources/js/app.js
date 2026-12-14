@@ -159,58 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentModuleIndex < modulesData.length - 1) renderAssignmentModal(currentModuleIndex + 1);
     });
 
-    // 4. Projects Type Filter
-    const projectFilterBtns = document.querySelectorAll('[data-project-filter]');
-    const projectCards = document.querySelectorAll('[data-project-card]');
-
-    projectFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const filter = btn.getAttribute('data-project-filter');
-
-            projectFilterBtns.forEach((b) => {
-                const active = b === btn;
-                b.classList.toggle('bg-sage-700', active);
-                b.classList.toggle('text-white', active);
-                b.classList.toggle('border-sage-700', active);
-                b.classList.toggle('bg-white', !active);
-                b.classList.toggle('text-zinc-600', !active);
-                b.classList.toggle('border-zinc-200', !active);
-            });
-
-            projectCards.forEach((card) => {
-                const cardType = card.getAttribute('data-project-type');
-                const show = filter === 'all' || cardType === filter;
-                card.classList.toggle('hidden', !show);
-            });
-        });
-    });
-
-    // 5. Documentation Category Filter & Lightbox Preview
-    const docFilterBtns = document.querySelectorAll('[data-doc-filter]');
-    const docCards = Array.from(document.querySelectorAll('[data-doc-card]'));
-
-    docFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const filter = btn.getAttribute('data-doc-filter');
-
-            docFilterBtns.forEach((b) => {
-                const active = b === btn;
-                b.classList.toggle('bg-sage-700', active);
-                b.classList.toggle('text-white', active);
-                b.classList.toggle('border-sage-700', active);
-                b.classList.toggle('bg-white', !active);
-                b.classList.toggle('text-zinc-600', !active);
-                b.classList.toggle('border-zinc-200', !active);
-            });
-
-            docCards.forEach((card) => {
-                const cardCat = card.getAttribute('data-doc-category');
-                const show = filter === 'all' || cardCat === filter;
-                card.classList.toggle('hidden', !show);
-            });
-        });
-    });
-
+    // 4. Documentation Lightbox Preview
     const lightboxModal = document.getElementById('lightbox-modal');
     const lightboxBackdrop = document.getElementById('lightbox-backdrop');
     const lightboxImg = document.getElementById('lightbox-img');

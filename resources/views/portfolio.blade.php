@@ -170,7 +170,7 @@
                                 </a>
                                 <a
                                     href="#about"
-                                    class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:border-sage-300 hover:bg-sage-50 hover:text-sage-800"
+                                    class="inline-flex items-center rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:border-sage-300 hover:bg-sage-50 hover:text-sage-800"
                                 >
                                     Profil &amp; Informasi Akademik
                                 </a>
@@ -327,12 +327,12 @@
                     @foreach ($learningMaterials['modules'] as $index => $module)
                         <div class="flex flex-col">
                             <h3 class="mb-3 text-sm font-bold tracking-tight text-zinc-900 sm:text-base">
-                                {{ preg_replace('/^MODULE\s+\d+\s*[—–-]\s*/iu', '', $module['module_heading']) }}
+                                {{ $module['module_heading'] }}
                             </h3>
 
                             <article class="academic-card academic-card-hover flex flex-1 flex-col p-6">
                                 <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                                    {{ preg_replace('/^LEARNING\s+MATERIAL\s+\d+\s*[·•—–-]\s*/iu', '', $module['tag']) }}
+                                    {{ $module['tag'] }}
                                 </p>
 
                                 <h4 class="mt-3 text-xl font-bold leading-snug tracking-tight text-zinc-950">
@@ -413,7 +413,7 @@
                     {{-- Video Project --}}
                     <div class="flex flex-col">
                         <h3 class="mb-3 text-sm font-bold tracking-tight text-zinc-900 sm:text-base">
-                            {{ preg_replace('/^Project\s+\d+\s*[—–-]\s*/iu', '', $video['heading']) }}
+                            {{ $video['heading'] }}
                         </h3>
 
                         <article class="academic-card academic-card-hover flex flex-col p-6">
@@ -473,7 +473,7 @@
                     {{-- Laporan Proyek Riset --}}
                     <div class="flex flex-col">
                         <h3 class="mb-3 text-sm font-bold tracking-tight text-zinc-900 sm:text-base">
-                            {{ preg_replace('/^Project\s+\d+\s*[—–-]\s*/iu', '', $report['heading']) }}
+                            {{ $report['heading'] }}
                         </h3>
 
                         <article class="academic-card academic-card-hover flex flex-col p-6">
