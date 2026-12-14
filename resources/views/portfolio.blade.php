@@ -496,6 +496,11 @@
                                 </div>
                             </div>
 
+                            @php
+                                $isExternalDownload = ! empty($report['download_url']) && str_starts_with($report['download_url'], 'http');
+                                $downloadHref = $isExternalDownload ? $report['download_url'] : route('portfolio.report.download');
+                            @endphp
+
                             <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 @if (! empty($report['view_url']))
                                     <a
@@ -511,38 +516,31 @@
                                         <span>View Report</span>
                                     </a>
                                 @else
-                                    <span class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm font-semibold text-zinc-400">
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <button
+                                        type="button"
+                                        data-open-report
+                                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-sage-400 hover:bg-sage-50 hover:text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400/50"
+                                    >
+                                        <svg class="h-4 w-4 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                                             <circle cx="12" cy="12" r="3" />
                                         </svg>
                                         <span>View Report</span>
-                                    </span>
+                                    </button>
                                 @endif
 
-                                @if (! empty($report['download_url']))
-                                    <a
-                                        href="{{ $report['download_url'] }}"
-                                        download
-                                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-800"
-                                    >
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                            <polyline points="7 10 12 15 17 10" />
-                                            <line x1="12" y1="15" x2="12" y2="3" />
-                                        </svg>
-                                        <span>Download Report</span>
-                                    </a>
-                                @else
-                                    <span class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage-700/60 px-4 py-2.5 text-sm font-semibold text-white/90">
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                            <polyline points="7 10 12 15 17 10" />
-                                            <line x1="12" y1="15" x2="12" y2="3" />
-                                        </svg>
-                                        <span>Download Report</span>
-                                    </span>
-                                @endif
+                                <a
+                                    href="{{ $downloadHref }}"
+                                    @if ($isExternalDownload) target="_blank" rel="noopener noreferrer" @else download @endif
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-800"
+                                >
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg>
+                                    <span>Download Report</span>
+                                </a>
                             </div>
 
                             <div class="mt-5 border-t border-zinc-200/80 pt-5">
@@ -854,6 +852,97 @@
                 <div class="border-t border-zinc-200/80 bg-white px-6 py-4">
                     <h3 id="lightbox-title" class="text-base font-bold text-zinc-900"></h3>
                     <p id="lightbox-caption" class="mt-1 text-sm leading-relaxed text-zinc-600"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- =================================================================
+         INTERACTIVE MODAL: RESEARCH REPORT PREVIEW ("View Report")
+         ================================================================= --}}
+    <div
+        id="report-modal"
+        class="fixed inset-0 z-50 hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="report-modal-title"
+    >
+        <div id="report-modal-backdrop" class="modal-backdrop fixed inset-0 bg-zinc-950/50 backdrop-blur-xs"></div>
+
+        <div class="fixed inset-0 flex items-center justify-center p-4 sm:p-6">
+            <div class="modal-panel relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl">
+                <div class="flex items-start justify-between gap-4 border-b border-zinc-200/80 bg-canvas px-6 py-5">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-sage-700">{{ $report['heading'] }}</p>
+                        <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                            {{ $report['sub_info_line_1'] }} · {{ $report['sub_info_line_2'] }}
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        data-close-report
+                        aria-label="Tutup pratinjau laporan"
+                        class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-500 transition-colors hover:border-sage-300 hover:bg-sage-50 hover:text-sage-800"
+                    >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M6 6l12 12M18 6l-12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="overflow-y-auto px-6 py-6 sm:px-8">
+                    <h3 id="report-modal-title" class="text-xl font-bold leading-snug tracking-tight text-zinc-950 sm:text-2xl">
+                        {{ $report['title'] }}
+                    </h3>
+
+                    <div class="mt-4 rounded-xl border border-zinc-200/80 bg-canvas p-4 text-xs leading-relaxed text-zinc-600">
+                        <p class="font-semibold text-zinc-900">{{ $home['identity']['nama_lengkap'] }} (NIM {{ $home['identity']['nim'] }}) · Kelompok 3</p>
+                        <p class="mt-0.5">{{ $home['identity']['prodi_fakultas'] }} · {{ $home['identity']['universitas'] }}</p>
+                        <p class="mt-0.5">Mata Kuliah: {{ $home['identity']['mata_kuliah'] }} · Dosen Pengampu: Dr. Susy Tan, S.H., M.H., M.Th.</p>
+                    </div>
+
+                    <div class="mt-6 space-y-5">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500">Deskripsi Laporan</h4>
+                            <p class="mt-2 text-sm leading-relaxed text-zinc-700 sm:text-[15px] sm:leading-7">
+                                {{ $report['description'] }}
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl border border-sage-200 bg-sage-50/75 p-5">
+                            <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-sage-800">Pokok Pembahasan</h4>
+                            <ul class="mt-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-zinc-700">
+                                <li>Identifikasi risiko pekerjaan dan potensi bahaya K3 yang dihadapi dokter di rumah sakit pemerintah dan swasta.</li>
+                                <li>Analisis dilema etika profesi dalam pengambilan keputusan klinis serta keselamatan kerja.</li>
+                                <li>Keterkaitan penerapan prinsip K3, perlindungan tenaga kesehatan, dan keselamatan pasien.</li>
+                                <li>Refleksi dan rekomendasi penguatan budaya keselamatan serta integritas profesional.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/80 bg-canvas px-6 py-4">
+                    <a
+                        href="{{ $downloadHref }}"
+                        @if ($isExternalDownload) target="_blank" rel="noopener noreferrer" @else download @endif
+                        class="inline-flex items-center gap-2 rounded-xl bg-sage-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sage-800"
+                    >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>Download Report (.docx)</span>
+                    </a>
+
+                    <button
+                        type="button"
+                        data-close-report
+                        class="cursor-pointer rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-sage-300 hover:bg-sage-50"
+                    >
+                        Tutup
+                    </button>
                 </div>
             </div>
         </div>

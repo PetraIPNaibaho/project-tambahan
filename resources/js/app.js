@@ -66,7 +66,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const syncBodyScroll = () => {
         const assignmentOpen = assignmentModal && !assignmentModal.classList.contains('hidden');
         const lightboxOpen = lightboxModal && !lightboxModal.classList.contains('hidden');
-        document.body.classList.toggle('overflow-hidden', Boolean(assignmentOpen || lightboxOpen));
+        const reportOpen = reportModal && !reportModal.classList.contains('hidden');
+        document.body.classList.toggle('overflow-hidden', Boolean(assignmentOpen || lightboxOpen || reportOpen));
     };
 
     // 3. Learning Materials Assignment Modal
@@ -244,12 +245,37 @@ document.addEventListener('DOMContentLoaded', () => {
         renderLightbox(nextIdx);
     });
 
+    // 5. Research Report Preview Modal
+    const reportModal = document.getElementById('report-modal');
+    const reportBackdrop = document.getElementById('report-modal-backdrop');
+    const reportOpenBtns = document.querySelectorAll('[data-open-report]');
+    const reportCloseBtns = document.querySelectorAll('[data-close-report]');
+
+    const openReportModal = () => {
+        if (!reportModal) return;
+        reportModal.classList.remove('hidden');
+        reportModal.setAttribute('aria-hidden', 'false');
+        syncBodyScroll();
+    };
+
+    const closeReportModal = () => {
+        if (!reportModal) return;
+        reportModal.classList.add('hidden');
+        reportModal.setAttribute('aria-hidden', 'true');
+        syncBodyScroll();
+    };
+
+    reportOpenBtns.forEach((btn) => btn.addEventListener('click', openReportModal));
+    reportCloseBtns.forEach((btn) => btn.addEventListener('click', closeReportModal));
+    reportBackdrop?.addEventListener('click', closeReportModal);
+
     // Global Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeMobileMenu();
             closeAssignmentModal();
             closeLightbox();
+            closeReportModal();
         } else if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
             if (e.key === 'ArrowLeft') lightboxPrevBtn?.click();
             if (e.key === 'ArrowRight') lightboxNextBtn?.click();

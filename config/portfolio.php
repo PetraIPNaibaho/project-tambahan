@@ -200,9 +200,9 @@ return [
             'sub_info_line_1' => 'Laporan Akhir Proyek Riset',
             'sub_info_line_2' => 'Microsoft Word Document · 2026',
             'description' => 'Laporan ini disusun berdasarkan hasil wawancara dengan kedua narasumber. Di dalamnya, kami membahas risiko pekerjaan yang dihadapi dokter, dilema etika dalam pengambilan keputusan, serta keterkaitannya dengan penerapan K3 di lingkungan rumah sakit.',
-            // Ganti dengan tautan Google Drive / file di public/documents/... jika file laporan akhir sudah siap diunggah
+            // Ganti dengan tautan Google Drive atau ganti file di public/documents/ sesuai file laporan akhir
             'view_url' => null,
-            'download_url' => null,
+            'download_url' => 'documents/Laporan-Proyek-Riset-Kelompok-3-Etika-Profesi.docx',
         ],
     ],
 

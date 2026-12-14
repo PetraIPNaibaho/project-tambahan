@@ -81,4 +81,12 @@ class PortfolioTest extends TestCase
     {
         $this->assertFileExists(public_path('images/profile.jpg'));
     }
+
+    public function test_report_download_endpoint_returns_docx_file(): void
+    {
+        $response = $this->get('/report/download');
+
+        $response->assertStatus(200);
+        $response->assertHeader('content-disposition', 'attachment; filename=Laporan-Proyek-Riset-Kelompok-3-Etika-Profesi.docx');
+    }
 }
