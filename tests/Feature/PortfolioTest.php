@@ -49,6 +49,7 @@ class PortfolioTest extends TestCase
         $response->assertDontSee('MODULE 11');
         $response->assertDontSee('LEARNING MATERIAL 01');
         $response->assertDontSee('LEARNING MATERIAL 11');
+        $response->assertDontSee('Tugas Minggu 4 —');
         $response->assertDontSee('Modul Mingguan');
 
         // Projects (tanpa prefix Project 01/02 dan tanpa label GROUP 03)

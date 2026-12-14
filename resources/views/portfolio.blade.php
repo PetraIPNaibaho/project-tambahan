@@ -19,10 +19,7 @@
                 <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-sage-200 bg-sage-100 text-xs font-bold tracking-wider text-sage-700 transition-colors group-hover:bg-sage-700 group-hover:text-white">
                     RS
                 </span>
-                <div class="leading-tight">
-                    <span class="block text-sm font-semibold tracking-tight text-zinc-900">{{ $meta['title'] }}</span>
-                    <span class="block text-[11px] font-medium text-zinc-500">{{ $meta['course_year'] }}</span>
-                </div>
+                <span class="text-sm font-semibold tracking-tight text-zinc-900">{{ $meta['title'] }}</span>
             </a>
 
             {{-- Desktop Navigation --}}

@@ -128,7 +128,7 @@ return [
                 'tag' => 'INDIVIDUAL ASSIGNMENT',
                 'title' => 'Ketika Tanggung Jawab Profesi Bertemu dengan Moral Pribadi',
                 'subtitle' => 'Role Morality and Personal Accountability.',
-                'assignment_title' => 'Tugas Minggu 4 — Role Morality',
+                'assignment_title' => 'Role Morality',
                 'assignment_type' => 'Individual Assignment',
                 'author' => 'Refisania Simatupang',
                 'highlights' => [
