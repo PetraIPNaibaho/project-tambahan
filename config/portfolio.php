@@ -90,8 +90,8 @@ return [
         'modules' => [
             [
                 'id' => 'module-01',
-                'module_heading' => 'MODULE 01 — Refleksi Etika Profesi',
-                'tag' => 'LEARNING MATERIAL 01 · INDIVIDUAL ASSIGNMENT',
+                'module_heading' => 'Refleksi Etika Profesi',
+                'tag' => 'INDIVIDUAL ASSIGNMENT',
                 'title' => 'Belajar dari Tanda Bahaya yang Diabaikan',
                 'subtitle' => 'Refleksi Etika Profesi: Studi Kasus Roger Boisjoly dan Boeing 737 MAX',
                 'assignment_title' => 'Refleksi Etika Profesi',
@@ -107,8 +107,8 @@ return [
             ],
             [
                 'id' => 'module-02',
-                'module_heading' => 'MODULE 02 — Resume Pembahasan Etika Profesi',
-                'tag' => 'LEARNING MATERIAL 02 · INDIVIDUAL ASSIGNMENT',
+                'module_heading' => 'Resume Pembahasan Etika Profesi',
+                'tag' => 'INDIVIDUAL ASSIGNMENT',
                 'title' => 'Integritas dan Tanggung Jawab dalam Etika Profesi',
                 'subtitle' => 'Understanding Ethics, Integrity, and Professional Responsibility.',
                 'assignment_title' => 'Resume Pembahasan Etika Profesi',
@@ -124,8 +124,8 @@ return [
             ],
             [
                 'id' => 'module-04',
-                'module_heading' => 'MODULE 04 — Role Morality',
-                'tag' => 'LEARNING MATERIAL 04 · INDIVIDUAL ASSIGNMENT',
+                'module_heading' => 'Role Morality',
+                'tag' => 'INDIVIDUAL ASSIGNMENT',
                 'title' => 'Ketika Tanggung Jawab Profesi Bertemu dengan Moral Pribadi',
                 'subtitle' => 'Role Morality and Personal Accountability.',
                 'assignment_title' => 'Tugas Minggu 4 — Role Morality',
@@ -141,8 +141,8 @@ return [
             ],
             [
                 'id' => 'module-05',
-                'module_heading' => 'MODULE 05 — Ringkasan Materi Etika Profesi K3',
-                'tag' => 'LEARNING MATERIAL 05 · INDIVIDUAL ASSIGNMENT',
+                'module_heading' => 'Ringkasan Materi Etika Profesi K3',
+                'tag' => 'INDIVIDUAL ASSIGNMENT',
                 'title' => 'Etika Profesi dan Keselamatan di Lingkungan Pelayanan Kesehatan',
                 'subtitle' => 'Professional Ethics, Patient Safety, and Occupational Health.',
                 'assignment_title' => 'Ringkasan Materi Etika Profesi K3',
@@ -158,8 +158,8 @@ return [
             ],
             [
                 'id' => 'module-11',
-                'module_heading' => 'MODULE 11 — Komunikasi dalam Penerapan K3',
-                'tag' => 'LEARNING MATERIAL 11 · INDIVIDUAL ASSIGNMENT',
+                'module_heading' => 'Komunikasi dalam Penerapan K3',
+                'tag' => 'INDIVIDUAL ASSIGNMENT',
                 'title' => 'Komunikasi sebagai Bagian dari Keselamatan Kerja',
                 'subtitle' => 'Effective Communication for a Safer Workplace.',
                 'assignment_title' => 'Resume Materi Minggu 11',
@@ -184,7 +184,7 @@ return [
             'Proyek ini disajikan dalam bentuk video dan laporan tertulis.',
         ],
         'video_project' => [
-            'heading' => 'Project 01 — Video Project',
+            'heading' => 'Video Project',
             'label' => 'GROUP 03 — ETIKA PROFESI',
             'title' => 'Etika Profesi dan K3 Dokter di Rumah Sakit Swasta dan Pemerintah',
             'description' => 'Melalui wawancara bersama dua dokter, kami mencoba memahami pengalaman mereka dalam menghadapi risiko pekerjaan dan berbagai dilema etika di lingkungan rumah sakit. Pembahasan dalam video ini juga mencakup penerapan K3 serta pertimbangan dokter dalam mengambil keputusan ketika menghadapi situasi yang berisiko.',
@@ -196,7 +196,7 @@ return [
             'placeholder_subtitle' => 'Tempat memasukkan video YouTube',
         ],
         'report_project' => [
-            'heading' => 'Project 02 — Laporan Proyek Riset',
+            'heading' => 'Laporan Proyek Riset',
             'label' => 'GROUP 03 — ACADEMIC REPORT',
             'title' => 'Analisis Dilema Etika Profesi dalam Pengambilan Keputusan K3: Pengalaman Dokter di Rumah Sakit Pemerintah dan Swasta',
             'sub_info_line_1' => 'Laporan Akhir Proyek Riset',

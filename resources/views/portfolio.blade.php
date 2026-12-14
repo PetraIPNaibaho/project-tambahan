@@ -164,12 +164,9 @@
                             <div class="mt-7 flex flex-wrap items-center gap-3">
                                 <a
                                     href="#learning-materials"
-                                    class="inline-flex items-center gap-2 rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-800"
+                                    class="inline-flex items-center rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-800"
                                 >
-                                    <span>Lihat Learning Materials</span>
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M5 12h14M13 5l7 7-7 7" />
-                                    </svg>
+                                    Lihat Learning Materials
                                 </a>
                                 <a
                                     href="#about"
@@ -257,17 +254,6 @@
                                     </div>
                                 @endforeach
                             </dl>
-
-                            <div class="mt-6 rounded-xl border border-sage-200/80 bg-sage-50/70 p-4">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-sage-700">Fokus Kompetensi</p>
-                                <div class="mt-2.5 flex flex-wrap gap-2">
-                                    @foreach (['Keselamatan & Kesehatan Kerja', 'Etika Profesi', 'Analisis Risiko', 'Budaya Keselamatan', 'Integritas Profesional'] as $tag)
-                                        <span class="rounded-full border border-sage-200 bg-white px-3 py-1 text-xs font-medium text-sage-800">
-                                            {{ $tag }}
-                                        </span>
-                                    @endforeach
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -341,12 +327,12 @@
                     @foreach ($learningMaterials['modules'] as $index => $module)
                         <div class="flex flex-col">
                             <h3 class="mb-3 text-sm font-bold tracking-tight text-zinc-900 sm:text-base">
-                                {{ $module['module_heading'] }}
+                                {{ preg_replace('/^MODULE\s+\d+\s*[—–-]\s*/iu', '', $module['module_heading']) }}
                             </h3>
 
                             <article class="academic-card academic-card-hover flex flex-1 flex-col p-6">
                                 <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                                    {{ $module['tag'] }}
+                                    {{ preg_replace('/^LEARNING\s+MATERIAL\s+\d+\s*[·•—–-]\s*/iu', '', $module['tag']) }}
                                 </p>
 
                                 <h4 class="mt-3 text-xl font-bold leading-snug tracking-tight text-zinc-950">
@@ -405,163 +391,170 @@
              ================================================================= --}}
         <section id="projects" class="border-t border-zinc-200/70 py-14 sm:py-20">
             <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                    <div class="max-w-2xl">
-                        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">04. PROJECTS</p>
-                        <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">Academic Projects &amp; Coursework</h2>
-                        <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 sm:text-base">
-                            {{ $projects['intro'] }}
-                        </p>
-                    </div>
-
-                    {{-- Filter Pills --}}
-                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter jenis tugas">
-                        <button
-                            type="button"
-                            data-project-filter="all"
-                            class="cursor-pointer rounded-full border border-sage-700 bg-sage-700 px-4 py-1.5 text-xs font-semibold text-white transition-colors"
-                        >
-                            Semua ({{ count($projects['items']) }})
-                        </button>
-                        <button
-                            type="button"
-                            data-project-filter="individu"
-                            class="cursor-pointer rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-600 transition-colors hover:border-sage-300 hover:text-sage-800"
-                        >
-                            Individu
-                        </button>
-                        <button
-                            type="button"
-                            data-project-filter="kelompok"
-                            class="cursor-pointer rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-600 transition-colors hover:border-sage-300 hover:text-sage-800"
-                        >
-                            Kelompok 3
-                        </button>
+                <div class="max-w-3xl">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">04. PROJECTS</p>
+                    <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">Projects</h2>
+                    @if (! empty($projects['subtitle']))
+                        <p class="mt-1 text-base italic text-zinc-500">{{ $projects['subtitle'] }}</p>
+                    @endif
+                    <div class="mt-3 space-y-2.5 text-sm leading-relaxed text-zinc-600 sm:text-base sm:leading-7">
+                        @foreach ($projects['intro_paragraphs'] as $paragraph)
+                            <p>{{ $paragraph }}</p>
+                        @endforeach
                     </div>
                 </div>
 
-                <div class="mt-9 space-y-6">
-                    @foreach ($projects['items'] as $project)
-                        <article
-                            data-project-card
-                            data-project-type="{{ $project['type_key'] }}"
-                            class="academic-card academic-card-hover overflow-hidden p-6 sm:p-8"
-                        >
-                            <div class="flex flex-wrap items-center justify-between gap-3">
-                                <div class="flex flex-wrap items-center gap-2.5">
-                                    <span class="inline-flex items-center rounded-full border {{ $project['type_key'] === 'kelompok' ? 'border-sage-300 bg-sage-100 text-sage-800' : 'border-zinc-200 bg-zinc-100 text-zinc-700' }} px-3 py-1 text-xs font-semibold">
-                                        {{ $project['type'] }}
-                                    </span>
-                                    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500">
-                                        <svg class="h-3.5 w-3.5 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                                            <line x1="16" y1="2" x2="16" y2="6" />
-                                            <line x1="8" y1="2" x2="8" y2="6" />
-                                            <line x1="3" y1="10" x2="21" y2="10" />
-                                        </svg>
-                                        {{ $project['date'] }}
-                                    </span>
-                                </div>
-                                <span class="font-mono text-xs text-zinc-400">{{ strtoupper($project['id']) }}</span>
+                @php
+                    $video = $projects['video_project'];
+                    $report = $projects['report_project'];
+                @endphp
+
+                <div class="mt-10 grid items-start gap-7 lg:grid-cols-2">
+                    {{-- Video Project --}}
+                    <div class="flex flex-col">
+                        <h3 class="mb-3 text-sm font-bold tracking-tight text-zinc-900 sm:text-base">
+                            {{ preg_replace('/^Project\s+\d+\s*[—–-]\s*/iu', '', $video['heading']) }}
+                        </h3>
+
+                        <article class="academic-card academic-card-hover flex flex-col p-6">
+                            <div class="aspect-video overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950">
+                                @if (! empty($video['youtube_embed_url']))
+                                    <iframe
+                                        src="{{ $video['youtube_embed_url'] }}"
+                                        title="{{ $video['title'] }}"
+                                        class="h-full w-full"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowfullscreen
+                                    ></iframe>
+                                @else
+                                    <div class="flex h-full w-full flex-col items-center justify-center bg-sage-50 px-6 text-center">
+                                        <span class="flex h-12 w-12 items-center justify-center rounded-full border border-sage-200 bg-white text-sage-700 shadow-xs">
+                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="8 5 19 12 8 19 8 5" />
+                                            </svg>
+                                        </span>
+                                        <p class="mt-3 text-xs font-bold uppercase tracking-[0.16em] text-sage-700">
+                                            {{ $video['placeholder_title'] }}
+                                        </p>
+                                        <p class="mt-1 text-xs text-zinc-500">
+                                            {{ $video['placeholder_subtitle'] }}
+                                        </p>
+                                    </div>
+                                @endif
                             </div>
 
-                            <h3 class="mt-3.5 text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
-                                {{ $project['title'] }}
-                            </h3>
+                            <h4 class="mt-5 text-xl font-bold leading-snug tracking-tight text-zinc-950">
+                                {{ $video['title'] }}
+                            </h4>
 
-                            <div class="mt-6 grid gap-6 lg:grid-cols-12">
-                                {{-- Project Details 2x2 Grid --}}
-                                <div class="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-                                    <div class="rounded-xl border border-zinc-200/70 bg-canvas p-4">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-700">Deskripsi Proyek</p>
-                                        <p class="mt-1.5 text-sm leading-relaxed text-zinc-600">{{ $project['description'] }}</p>
-                                    </div>
-                                    <div class="rounded-xl border border-zinc-200/70 bg-canvas p-4">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-700">Tujuan Proyek</p>
-                                        <p class="mt-1.5 text-sm leading-relaxed text-zinc-600">{{ $project['objective'] }}</p>
-                                    </div>
-                                    <div class="rounded-xl border border-zinc-200/70 bg-canvas p-4">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-700">Kontribusi Pribadi</p>
-                                        <p class="mt-1.5 text-sm leading-relaxed text-zinc-600">{{ $project['contribution'] }}</p>
-                                    </div>
-                                    <div class="rounded-xl border border-sage-200/80 bg-sage-50/60 p-4">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-800">Hasil Proyek</p>
-                                        <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">{{ $project['outcome'] }}</p>
-                                    </div>
-                                </div>
+                            <a
+                                href="{{ $video['youtube_watch_url'] }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-sage-400 hover:bg-sage-50 hover:text-sage-800"
+                            >
+                                <svg class="h-4 w-4 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="5" width="20" height="14" rx="4" />
+                                    <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                                </svg>
+                                <span>Watch on YouTube</span>
+                            </a>
 
-                                {{-- Supporting Documentation Thumbnail & Links --}}
-                                <div class="flex flex-col justify-between gap-4 lg:col-span-4">
-                                    @if (! empty($project['photos']))
-                                        <div class="space-y-3">
-                                            @foreach ($project['photos'] as $photo)
-                                                <button
-                                                    type="button"
-                                                    data-lightbox-trigger
-                                                    data-lightbox-group="projects"
-                                                    data-lightbox-src="{{ asset($photo['src']) }}"
-                                                    data-lightbox-title="{{ $project['title'] }}"
-                                                    data-lightbox-category="Dokumentasi Proyek · {{ $project['type'] }}"
-                                                    data-lightbox-date="{{ $project['date'] }}"
-                                                    data-lightbox-caption="{{ $photo['caption'] }}"
-                                                    class="group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-zinc-200 bg-sage-50 text-left transition-all hover:border-sage-400"
-                                                >
-                                                    <div class="aspect-[16/10] overflow-hidden">
-                                                        <img
-                                                            src="{{ asset($photo['src']) }}"
-                                                            alt="{{ $photo['caption'] }}"
-                                                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                                                        >
-                                                    </div>
-                                                    <div class="flex items-center justify-between gap-2 border-t border-zinc-200/70 bg-white px-3 py-2">
-                                                        <span class="truncate text-xs text-zinc-600">{{ $photo['caption'] }}</span>
-                                                        <span class="shrink-0 text-[11px] font-semibold text-sage-700">Preview</span>
-                                                    </div>
-                                                </button>
-                                            @endforeach
-                                        </div>
-                                    @endif
-
-                                    <div>
-                                        <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Tautan Dokumen &amp; Lampiran</p>
-                                        <div class="flex flex-wrap gap-2">
-                                            @foreach ($project['links'] as $link)
-                                                <a
-                                                    href="{{ $link['url'] }}"
-                                                    @if (str_starts_with($link['url'], 'http')) target="_blank" rel="noopener noreferrer" @endif
-                                                    title="{{ $link['note'] ?? $link['label'] }}"
-                                                    class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-sage-400 hover:bg-sage-50 hover:text-sage-800"
-                                                >
-                                                    @if ($link['type'] === 'pdf')
-                                                        <svg class="h-3.5 w-3.5 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                                            <polyline points="14 2 14 8 20 8" />
-                                                        </svg>
-                                                    @elseif ($link['type'] === 'ppt')
-                                                        <svg class="h-3.5 w-3.5 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                            <rect x="2" y="3" width="20" height="14" rx="2" />
-                                                            <line x1="8" y1="21" x2="16" y2="21" />
-                                                            <line x1="12" y1="17" x2="12" y2="21" />
-                                                        </svg>
-                                                    @elseif ($link['type'] === 'video')
-                                                        <svg class="h-3.5 w-3.5 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                            <polygon points="5 3 19 12 5 21 5 3" />
-                                                        </svg>
-                                                    @else
-                                                        <svg class="h-3.5 w-3.5 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                                                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                                                        </svg>
-                                                    @endif
-                                                    <span>{{ $link['label'] }}</span>
-                                                </a>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="mt-5 border-t border-zinc-200/80 pt-5">
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Deskripsi Video</p>
+                                <p class="mt-2 text-sm leading-relaxed text-zinc-600">
+                                    {{ $video['description'] }}
+                                </p>
                             </div>
                         </article>
-                    @endforeach
+                    </div>
+
+                    {{-- Laporan Proyek Riset --}}
+                    <div class="flex flex-col">
+                        <h3 class="mb-3 text-sm font-bold tracking-tight text-zinc-900 sm:text-base">
+                            {{ preg_replace('/^Project\s+\d+\s*[—–-]\s*/iu', '', $report['heading']) }}
+                        </h3>
+
+                        <article class="academic-card academic-card-hover flex flex-col p-6">
+                            <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                                <div class="flex h-36 w-28 shrink-0 flex-col items-center justify-center rounded-xl border border-sage-200 bg-sage-100/80 px-3 text-center text-sage-700">
+                                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <line x1="16" y1="13" x2="8" y2="13" />
+                                        <line x1="16" y1="17" x2="8" y2="17" />
+                                    </svg>
+                                    <span class="mt-2 text-xs font-medium text-sage-800">Cover Laporan</span>
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-xl font-bold leading-snug tracking-tight text-zinc-950">
+                                        {{ $report['title'] }}
+                                    </h4>
+                                    <p class="mt-2.5 text-xs leading-relaxed text-zinc-500">
+                                        {{ $report['sub_info_line_1'] }} · {{ $report['sub_info_line_2'] }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                @if (! empty($report['view_url']))
+                                    <a
+                                        href="{{ $report['view_url'] }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-sage-400 hover:bg-sage-50 hover:text-sage-800"
+                                    >
+                                        <svg class="h-4 w-4 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                        <span>View Report</span>
+                                    </a>
+                                @else
+                                    <span class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm font-semibold text-zinc-400">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                        <span>View Report</span>
+                                    </span>
+                                @endif
+
+                                @if (! empty($report['download_url']))
+                                    <a
+                                        href="{{ $report['download_url'] }}"
+                                        download
+                                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-800"
+                                    >
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <polyline points="7 10 12 15 17 10" />
+                                            <line x1="12" y1="15" x2="12" y2="3" />
+                                        </svg>
+                                        <span>Download Report</span>
+                                    </a>
+                                @else
+                                    <span class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage-700/60 px-4 py-2.5 text-sm font-semibold text-white/90">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <polyline points="7 10 12 15 17 10" />
+                                            <line x1="12" y1="15" x2="12" y2="3" />
+                                        </svg>
+                                        <span>Download Report</span>
+                                    </span>
+                                @endif
+                            </div>
+
+                            <div class="mt-5 border-t border-zinc-200/80 pt-5">
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Deskripsi Laporan</p>
+                                <p class="mt-2 text-sm leading-relaxed text-zinc-600">
+                                    {{ $report['description'] }}
+                                </p>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -573,70 +566,51 @@
             <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div class="max-w-3xl">
                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">05. DOCUMENTATION</p>
-                    <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">Activity Documentation</h2>
+                    <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">Documentation</h2>
+                    @if (! empty($documentation['subtitle']))
+                        <p class="mt-1 text-base italic text-zinc-500">{{ $documentation['subtitle'] }}</p>
+                    @endif
                     <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 sm:text-base">
                         {{ $documentation['intro'] }}
                     </p>
                 </div>
 
-                {{-- Category Filter Pills --}}
-                <div class="mt-7 flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori dokumentasi">
-                    @foreach ($documentation['categories'] as $catIndex => $cat)
-                        <button
-                            type="button"
-                            data-doc-filter="{{ $cat['key'] }}"
-                            class="cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors {{ $catIndex === 0 ? 'border-sage-700 bg-sage-700 text-white' : 'border-zinc-200 bg-white text-zinc-600 hover:border-sage-300 hover:text-sage-800' }}"
-                        >
-                            {{ $cat['label'] }}
-                        </button>
-                    @endforeach
-                </div>
-
                 {{-- Gallery Grid --}}
                 <div class="mt-8 grid gap-6 sm:grid-cols-2">
                     @foreach ($documentation['items'] as $doc)
-                        <figure
-                            data-doc-card
-                            data-doc-category="{{ $doc['category'] }}"
-                            class="academic-card academic-card-hover overflow-hidden"
-                        >
-                            <button
-                                type="button"
-                                data-lightbox-trigger
-                                data-lightbox-group="documentation"
-                                data-lightbox-src="{{ asset($doc['image']) }}"
-                                data-lightbox-title="{{ $doc['title'] }}"
-                                data-lightbox-category="{{ $doc['category_label'] }}"
-                                data-lightbox-date="{{ $doc['date'] }}"
-                                data-lightbox-caption="{{ $doc['caption'] }}"
-                                class="group relative block w-full cursor-pointer overflow-hidden bg-sage-50 focus:outline-none"
-                            >
-                                <div class="aspect-[16/10] overflow-hidden">
-                                    <img
-                                        src="{{ asset($doc['image']) }}"
-                                        alt="{{ $doc['title'] }}"
-                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                                    >
-                                </div>
-                                <span class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/80 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-sage-800 shadow-xs backdrop-blur-xs transition-colors group-hover:bg-sage-700 group-hover:text-white">
-                                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                                    </svg>
-                                    Perbesar
-                                </span>
-                            </button>
-
-                            <figcaption class="p-5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="rounded-full bg-sage-100 px-2.5 py-0.5 text-[11px] font-semibold text-sage-800">
-                                        {{ $doc['category_label'] }}
+                        @if (file_exists(public_path($doc['image'])))
+                            <figure class="academic-card academic-card-hover overflow-hidden">
+                                <button
+                                    type="button"
+                                    data-lightbox-trigger
+                                    data-lightbox-group="documentation"
+                                    data-lightbox-src="{{ asset($doc['image']) }}"
+                                    data-lightbox-title="{{ $doc['title'] }}"
+                                    data-lightbox-category="Documentation"
+                                    data-lightbox-date=""
+                                    data-lightbox-caption="{{ $doc['caption'] }}"
+                                    class="group relative block w-full cursor-pointer overflow-hidden bg-sage-50 focus:outline-none"
+                                >
+                                    <div class="aspect-[16/10] overflow-hidden">
+                                        <img
+                                            src="{{ asset($doc['image']) }}"
+                                            alt="{{ $doc['title'] }}"
+                                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                        >
+                                    </div>
+                                    <span class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/80 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-sage-800 shadow-xs backdrop-blur-xs transition-colors group-hover:bg-sage-700 group-hover:text-white">
+                                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                                        </svg>
+                                        Perbesar
                                     </span>
-                                    <span class="text-xs text-zinc-400">{{ $doc['date'] }}</span>
-                                </div>
-                                <h3 class="mt-2.5 text-base font-bold text-zinc-900">{{ $doc['title'] }}</h3>
-                                <p class="mt-1.5 text-sm leading-relaxed text-zinc-600">{{ $doc['caption'] }}</p>
-                            </figcaption>
-                        </figure>
+                                </button>
+
+                                <figcaption class="p-5">
+                                    <p class="text-sm leading-relaxed text-zinc-600">{{ $doc['caption'] }}</p>
+                                </figcaption>
+                            </figure>
+                        @endif
                     @endforeach
                 </div>
             </div>
@@ -648,64 +622,71 @@
         <section id="reflection" class="border-t border-zinc-200/70 py-14 sm:py-20">
             <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div class="max-w-3xl">
-                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">06. REFLECTION</p>
-                    <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">Final Course Reflection</h2>
-                    <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 sm:text-base">
-                        {{ $reflection['intro'] }}
-                    </p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">06. REFLECTION · {{ $reflection['eyebrow'] }}</p>
+                    <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">{{ $reflection['title'] }}</h2>
+                    <p class="mt-1 text-base italic text-zinc-500">{{ $reflection['subtitle'] }}</p>
                 </div>
 
-                <div class="mt-9 grid gap-5 md:grid-cols-2">
-                    @foreach ($reflection['sections'] as $item)
-                        <article class="academic-card academic-card-hover flex flex-col p-6 sm:p-7">
-                            <div class="flex items-center gap-3">
-                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage-100 font-mono text-xs font-bold text-sage-800">
-                                    {{ $item['number'] }}
-                                </span>
-                                <h3 class="text-base font-bold leading-snug text-zinc-950">
-                                    {{ $item['title'] }}
-                                </h3>
-                            </div>
-                            <p class="mt-3.5 text-sm leading-relaxed text-zinc-600 sm:leading-7">
-                                {{ $item['content'] }}
-                            </p>
-                        </article>
-                    @endforeach
-                </div>
-
-                {{-- Closing Academic Signature Card --}}
+                {{-- Closing Quote Card --}}
                 <div class="academic-card mt-8 border-sage-200/90 bg-sage-50/70 px-6 py-8 text-center sm:px-10">
                     <p class="mx-auto max-w-2xl text-base italic leading-relaxed text-sage-800 sm:text-lg" style="font-family: var(--font-serif);">
-                        “Keselamatan kerja bukan sekadar pemenuhan prosedur di atas kertas, melainkan wujud nyata dari integritas, kepedulian, dan keberanian moral seorang profesional.”
+                        “{{ $reflection['quote'] }}”
                     </p>
                     <div class="mx-auto my-4 h-0.5 w-10 rounded-full bg-sage-400"></div>
-                    <p class="text-sm font-bold text-zinc-900">{{ $home['identity']['nama_lengkap'] }}</p>
-                    <p class="text-xs text-zinc-500">
-                        NIM {{ $home['identity']['nim'] }} · {{ $home['identity']['prodi_fakultas'] }} · {{ $home['identity']['universitas'] }}
-                    </p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-700">{{ $reflection['quote_author'] }}</p>
                 </div>
+
+                {{-- Three Takeaways --}}
+                <div class="mt-10">
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">{{ $reflection['takeaways_heading'] }}</p>
+                    <div class="mt-4 grid gap-5 md:grid-cols-3">
+                        @foreach ($reflection['takeaways'] as $item)
+                            <article class="academic-card academic-card-hover flex flex-col p-6">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage-100 font-mono text-xs font-bold text-sage-800">
+                                        {{ $item['number'] }}
+                                    </span>
+                                    <h3 class="text-base font-bold leading-snug text-zinc-950">
+                                        {{ $item['title'] }}
+                                    </h3>
+                                </div>
+                                <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+                                    {{ $item['description'] }}
+                                </p>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- Personal Journal --}}
+                <article class="academic-card mt-8 p-6 sm:p-8 lg:p-10">
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600">{{ $reflection['journal']['eyebrow'] }}</p>
+                    <h3 class="mt-1.5 text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+                        {{ $reflection['journal']['title'] }}
+                    </h3>
+                    <div class="mt-4 space-y-4 text-sm leading-relaxed text-zinc-600 sm:text-[15px] sm:leading-7">
+                        @foreach ($reflection['journal']['paragraphs'] as $paragraph)
+                            <p>{{ $paragraph }}</p>
+                        @endforeach
+                    </div>
+                    <div class="mt-6 border-t border-zinc-200/80 pt-5">
+                        <p class="text-sm font-bold text-zinc-900">{{ $home['identity']['nama_lengkap'] }}</p>
+                        <p class="text-xs text-zinc-500">
+                            NIM {{ $home['identity']['nim'] }} · {{ $home['identity']['prodi_fakultas'] }} · {{ $home['identity']['universitas'] }}
+                        </p>
+                    </div>
+                </article>
             </div>
         </section>
     </main>
 
     {{-- Minimalist Academic Footer --}}
     <footer class="border-t border-zinc-200/80 bg-white py-8">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-            <div>
-                <p class="text-sm font-semibold text-zinc-900">{{ $meta['title'] }}</p>
-                <p class="text-xs text-zinc-500">
-                    &copy; 2026 {{ $home['identity']['nama_lengkap'] }} · {{ $meta['course_year'] }} · {{ $home['identity']['universitas'] }}
-                </p>
-            </div>
-            <a
-                href="#home"
-                class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-canvas px-4 py-1.5 text-xs font-semibold text-zinc-600 transition-colors hover:border-sage-300 hover:bg-sage-50 hover:text-sage-800"
-            >
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 19V5M5 12l7-7 7 7" />
-                </svg>
-                Kembali ke Atas
-            </a>
+        <div class="mx-auto max-w-6xl px-4 text-center sm:px-6 sm:text-left lg:px-8">
+            <p class="text-sm font-semibold text-zinc-900">{{ $meta['title'] }}</p>
+            <p class="mt-1 text-xs text-zinc-500">
+                &copy; 2026 {{ $home['identity']['nama_lengkap'] }} · {{ $meta['course_year'] }} · {{ $home['identity']['universitas'] }}
+            </p>
         </div>
     </footer>
 
