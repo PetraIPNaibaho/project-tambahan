@@ -188,10 +188,8 @@ return [
             'label' => 'GROUP 03 — ETIKA PROFESI',
             'title' => 'Etika Profesi dan K3 Dokter di Rumah Sakit Swasta dan Pemerintah',
             'description' => 'Melalui wawancara bersama dua dokter, kami mencoba memahami pengalaman mereka dalam menghadapi risiko pekerjaan dan berbagai dilema etika di lingkungan rumah sakit. Pembahasan dalam video ini juga mencakup penerapan K3 serta pertimbangan dokter dalam mengambil keputusan ketika menghadapi situasi yang berisiko.',
-            // Ganti dengan URL embed YouTube (contoh: 'https://www.youtube.com/embed/VIDEO_ID') agar video langsung tampil
-            'youtube_embed_url' => null,
-            // Ganti dengan tautan YouTube asli proyek Kelompok 3
-            'youtube_watch_url' => 'https://www.youtube.com/',
+            'youtube_embed_url' => 'https://www.youtube.com/embed/ncdB_wMX9-o',
+            'youtube_watch_url' => 'https://www.youtube.com/watch?v=ncdB_wMX9-o',
             'placeholder_title' => 'VIDEO PROJECT',
             'placeholder_subtitle' => 'Tempat memasukkan video YouTube',
         ],

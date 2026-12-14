@@ -54,6 +54,9 @@ class PortfolioTest extends TestCase
         // Projects (tanpa prefix Project 01/02 dan tanpa label GROUP 03)
         $response->assertSee('04. PROJECTS');
         $response->assertSee('Video Project');
+        $response->assertSee('https://www.youtube.com/embed/ncdB_wMX9-o');
+        $response->assertSee('https://www.youtube.com/watch?v=ncdB_wMX9-o');
+        $response->assertDontSee('Tempat memasukkan video YouTube');
         $response->assertSee('Laporan Proyek Riset');
         $response->assertSee('Deskripsi Laporan');
         $response->assertDontSee('Project 01 —');
