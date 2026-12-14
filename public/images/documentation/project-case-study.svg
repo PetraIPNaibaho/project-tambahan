@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F4F7F4"/>
+  <rect x="32" y="32" width="736" height="456" rx="20" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5"/>
+  <rect x="64" y="64" width="176" height="28" rx="14" fill="#E6EFE8"/>
+  <text x="80" y="83" fill="#355240" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2">STUDI KASUS 01</text>
+  <text x="64" y="136" fill="#18221D" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">Analisis Tanda Bahaya &amp; Risiko</text>
+  <text x="64" y="164" fill="#5F6F65" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-style="italic">Roger Boisjoly (Challenger) &amp; Boeing 737 MAX</text>
+  <line x1="64" y1="188" x2="148" y2="188" stroke="#8FA394" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="64" y="216" width="204" height="196" rx="14" fill="#F8FAF8" stroke="#E2EAE4"/>
+  <circle cx="96" cy="252" r="16" fill="#E4ECE5"/>
+  <text x="90" y="257" fill="#355240" font-family="system-ui, sans-serif" font-size="12" font-weight="700">01</text>
+  <text x="80" y="294" fill="#1F2937" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Sinyal Bahaya</text>
+  <text x="80" y="318" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Temuan teknis tercatat</text>
+  <text x="80" y="336" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">sebelum insiden terjadi.</text>
+  <rect x="298" y="216" width="204" height="196" rx="14" fill="#F8FAF8" stroke="#E2EAE4"/>
+  <circle cx="330" cy="252" r="16" fill="#E4ECE5"/>
+  <text x="323" y="257" fill="#355240" font-family="system-ui, sans-serif" font-size="12" font-weight="700">02</text>
+  <text x="314" y="294" fill="#1F2937" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Tekanan Organisasi</text>
+  <text x="314" y="318" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">Target jadwal &amp; biaya</text>
+  <text x="314" y="336" fill="#6B7280" font-family="system-ui, sans-serif" font-size="12">menggeser prioritas K3.</text>
+  <rect x="532" y="216" width="204" height="196" rx="14" fill="#EDF3EE" stroke="#CBDAD0"/>
+  <circle cx="564" cy="252" r="16" fill="#355240"/>
+  <text x="557" y="257" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">03</text>
+  <text x="548" y="294" fill="#18221D" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Sikap Etis K3</text>
+  <text x="548" y="318" fill="#46594E" font-family="system-ui, sans-serif" font-size="12">Keberanian eskalasi dan</text>
+  <text x="548" y="336" fill="#46594E" font-family="system-ui, sans-serif" font-size="12">pencegahan proaktif.</text>
+  <text x="64" y="456" fill="#8A9990" font-family="system-ui, sans-serif" font-size="11">Etika Profesi — Refisania Simatupang · Universitas Matana (2026)</text>
+</svg>

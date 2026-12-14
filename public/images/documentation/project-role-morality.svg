@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F4F7F4"/>
+  <rect x="32" y="32" width="736" height="456" rx="20" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5"/>
+  <rect x="64" y="64" width="188" height="28" rx="14" fill="#E6EFE8"/>
+  <text x="80" y="83" fill="#355240" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2">ROLE MORALITY · K3</text>
+  <text x="64" y="136" fill="#18221D" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">Peran Profesi vs. Akuntabilitas Moral</text>
+  <text x="64" y="164" fill="#5F6F65" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-style="italic">Menyelaraskan Tanggung Jawab Tugas dan Hati Nurani</text>
+  <line x1="64" y1="188" x2="148" y2="188" stroke="#8FA394" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="325" cy="312" r="96" fill="#E8F0EA" fill-opacity="0.75" stroke="#8FA394" stroke-width="1.5"/>
+  <circle cx="475" cy="312" r="96" fill="#DCE7DF" fill-opacity="0.7" stroke="#355240" stroke-width="1.5"/>
+  <text x="255" y="308" fill="#2A4033" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Peran Profesi</text>
+  <text x="255" y="328" fill="#5A6E61" font-family="system-ui, sans-serif" font-size="11.5">SOP &amp; Arahan</text>
+  <text x="478" y="308" fill="#18221D" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Moral Pribadi</text>
+  <text x="478" y="328" fill="#46594E" font-family="system-ui, sans-serif" font-size="11.5">Integritas &amp; Nilai</text>
+  <rect x="352" y="294" width="96" height="36" rx="18" fill="#355240"/>
+  <text x="369" y="317" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Etika K3</text>
+  <text x="64" y="456" fill="#8A9990" font-family="system-ui, sans-serif" font-size="11">Module 04 &amp; Proyek Kelompok 3 · Refisania Simatupang (2026)</text>
+</svg>

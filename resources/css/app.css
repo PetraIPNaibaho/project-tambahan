@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-serif: 'Newsreader', 'Georgia', ui-serif, serif;
+
+    --color-canvas: #FAFAFA;
+    --color-sage-50: #F4F7F4;
+    --color-sage-100: #E4ECE5;
+    --color-sage-200: #D1DFD4;
+    --color-sage-300: #B2C6B7;
+    --color-sage-400: #8FA394;
+    --color-sage-500: #6B8372;
+    --color-sage-600: #4F6857;
+    --color-sage-700: #3A5243;
+    --color-sage-800: #283A2F;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: #FAFAFA;
+        color: #18181B;
+    }
+
+    body {
+        background-color: #FAFAFA;
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    section[id] {
+        scroll-margin-top: 5.25rem;
+    }
+}
+
+.academic-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E9E6;
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(24, 34, 29, 0.03), 0 6px 24px -16px rgba(40, 58, 47, 0.08);
+}
+
+.academic-card-hover {
+    transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.academic-card-hover:hover {
+    border-color: #C7D7CB;
+    box-shadow: 0 4px 16px -6px rgba(40, 58, 47, 0.1), 0 2px 6px -2px rgba(24, 34, 29, 0.04);
+}
+
+.nav-link-active {
+    color: #283A2F;
+    background-color: #E4ECE5;
+}
+
+.modal-backdrop {
+    transition: opacity 200ms ease;
+}
+
+.modal-panel {
+    transition: opacity 200ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}

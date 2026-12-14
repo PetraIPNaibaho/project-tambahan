@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#F3F6F4"/>
+  <rect x="44" y="44" width="712" height="432" rx="22" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5"/>
+  <rect x="84" y="84" width="632" height="160" rx="14" fill="#EDF3EE" stroke="#CFDCD2"/>
+  <circle cx="176" cy="164" r="34" fill="#FFFFFF" stroke="#8FA394" stroke-width="1.5"/>
+  <circle cx="242" cy="164" r="34" fill="#E1EBE3" stroke="#355240" stroke-width="1.5"/>
+  <circle cx="308" cy="164" r="34" fill="#FFFFFF" stroke="#8FA394" stroke-width="1.5"/>
+  <text x="234" y="169" fill="#355240" font-family="system-ui, sans-serif" font-size="14" font-weight="700">K3</text>
+  <text x="384" y="138" fill="#355240" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">TUGAS KELOMPOK 3</text>
+  <text x="384" y="172" fill="#18221D" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Kolaborasi &amp; Diskusi Kasus</text>
+  <text x="384" y="200" fill="#5D6E64" font-family="system-ui, sans-serif" font-size="13.5">Penyusunan analisis etika profesi bersama tim</text>
+  <rect x="84" y="272" width="632" height="152" rx="14" fill="#F7FAF8" stroke="#E2EAE4"/>
+  <text x="116" y="324" fill="#18221D" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Dokumentasi Pengerjaan Tugas Kelompok 3</text>
+  <text x="116" y="352" fill="#5F6F65" font-family="system-ui, sans-serif" font-size="13">Sesi diskusi kolaboratif, pembagian tanggung jawab analisis studi kasus,</text>
+  <text x="116" y="372" fill="#5F6F65" font-family="system-ui, sans-serif" font-size="13">serta penyelarasan argumen etis keselamatan dan kesehatan kerja.</text>
+</svg>
