@@ -52,34 +52,49 @@ class PortfolioTest extends TestCase
         $response->assertDontSee('Tugas Minggu 4 —');
         $response->assertDontSee('Modul Mingguan');
 
-        // Projects (tanpa prefix Project 01/02 dan tanpa label GROUP 03)
+        // Projects (3 deliverable: Presentasi Draf PDF, Video Wawancara YouTube, Laporan Akhir DOCX)
         $response->assertSee('04. PROJECTS');
-        $response->assertSee('Video Project');
+        $response->assertSee('GROUP 03 — DRAFT PRESENTATION');
+        $response->assertSee('26 Oktober 2026');
+        $response->assertSee('View Presentation');
+        $response->assertSee('Download Presentation (PDF)');
+        $response->assertSee('files/ppt_etika_profesi_kelompok_3.pdf');
+        $response->assertSee('GROUP 03 — INTERVIEW VIDEO');
+        $response->assertSee('14 Desember 2026');
         $response->assertSee('https://www.youtube.com/embed/ncdB_wMX9-o');
-        $response->assertSee('https://www.youtube.com/watch?v=ncdB_wMX9-o');
-        $response->assertDontSee('Tempat memasukkan video YouTube');
-        $response->assertSee('Laporan Proyek Riset');
+        $response->assertSee('https://youtu.be/ncdB_wMX9-o?si=FzQ65FuuMbf1WUvn');
+        $response->assertSee('Watch on YouTube');
+        $response->assertSee('GROUP 03 — FINAL RESEARCH REPORT');
+        $response->assertSee('View Report');
+        $response->assertSee('Download Report (DOCX)');
+        $response->assertSee('files/Laporan_UAS_Etika_Profesi_Kelompok_3.docx');
         $response->assertSee('Deskripsi Laporan');
-        $response->assertDontSee('Project 01 —');
-        $response->assertDontSee('Project 02 —');
-        $response->assertDontSee('GROUP 03 — ETIKA PROFESI');
-        $response->assertDontSee('GROUP 03 — ACADEMIC REPORT');
 
         // Documentation (tanpa label 01/02 — PROJECT MOMENT)
         $response->assertSee('05. DOCUMENTATION');
         $response->assertDontSee('01 — PROJECT MOMENT');
         $response->assertDontSee('02 — PROJECT MOMENT');
 
-        // Reflection & Footer (tanpa tombol Kembali ke Atas)
+        // Reflection (quote, 3 nilai utama, dan 3 sub-bagian rubrik) & Footer
         $response->assertSee('06. REFLECTION');
         $response->assertSee('Looking Back, Moving Forward.');
-        $response->assertSee('A Lesson Beyond the Classroom');
+        $response->assertSee('Integrity');
+        $response->assertSee('Communication');
+        $response->assertSee('Responsibility');
+        $response->assertSee('01. Lessons Learned');
+        $response->assertSee('What I Learned About Professional Ethics');
+        $response->assertSee('02. My Contribution');
+        $response->assertSee('My Role in the Group Project');
+        $response->assertSee('03. My Professional Values');
+        $response->assertSee('The Values I Will Carry Forward');
         $response->assertDontSee('Kembali ke Atas');
     }
 
-    public function test_profile_image_exists_in_public_directory(): void
+    public function test_profile_image_and_project_files_exist_in_public_directory(): void
     {
         $this->assertFileExists(public_path('images/profile.jpg'));
+        $this->assertFileExists(public_path('files/ppt_etika_profesi_kelompok_3.pdf'));
+        $this->assertFileExists(public_path('files/Laporan_UAS_Etika_Profesi_Kelompok_3.docx'));
     }
 
     public function test_report_download_endpoint_returns_docx_file(): void
@@ -87,6 +102,6 @@ class PortfolioTest extends TestCase
         $response = $this->get('/report/download');
 
         $response->assertStatus(200);
-        $response->assertHeader('content-disposition', 'attachment; filename=Laporan-Proyek-Riset-Kelompok-3-Etika-Profesi.docx');
+        $response->assertHeader('content-disposition', 'attachment; filename=Laporan_UAS_Etika_Profesi_Kelompok_3.docx');
     }
 }

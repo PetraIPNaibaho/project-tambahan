@@ -402,55 +402,130 @@
                 </div>
 
                 @php
+                    $presentation = $projects['draft_presentation'];
                     $video = $projects['video_project'];
                     $report = $projects['report_project'];
+                    $presentationDownloadUrl = asset($presentation['download_url']);
+                    $reportDownloadUrl = asset($report['download_url']);
                 @endphp
 
-                <div class="mt-10 grid items-start gap-7 lg:grid-cols-2">
-                    {{-- Video Project --}}
-                    <div class="flex flex-col">
-                        <h3 class="mb-3 text-sm font-bold tracking-tight text-zinc-900 sm:text-base">
-                            {{ $video['heading'] }}
-                        </h3>
+                <div class="mt-10 space-y-7">
+                    {{-- A. Presentasi Draf & Proposal Riset (Slide Presentasi) --}}
+                    <article class="academic-card academic-card-hover p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-zinc-200/80 pb-4">
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-sage-700">
+                                {{ $presentation['label'] }}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-sage-200 bg-sage-50 px-3 py-1 text-xs font-semibold text-sage-800">
+                                <svg class="h-3.5 w-3.5 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                                {{ $presentation['date'] }}
+                            </span>
+                        </div>
 
-                        <article class="academic-card academic-card-hover flex flex-col p-6">
-                            <div class="aspect-video overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950">
-                                @if (! empty($video['youtube_embed_url']))
-                                    <iframe
-                                        src="{{ $video['youtube_embed_url'] }}"
-                                        title="{{ $video['title'] }}"
-                                        class="h-full w-full"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                        referrerpolicy="strict-origin-when-cross-origin"
-                                        allowfullscreen
-                                    ></iframe>
-                                @else
-                                    <div class="flex h-full w-full flex-col items-center justify-center bg-sage-50 px-6 text-center">
-                                        <span class="flex h-12 w-12 items-center justify-center rounded-full border border-sage-200 bg-white text-sage-700 shadow-xs">
-                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                                                <polygon points="8 5 19 12 8 19 8 5" />
-                                            </svg>
-                                        </span>
-                                        <p class="mt-3 text-xs font-bold uppercase tracking-[0.16em] text-sage-700">
-                                            {{ $video['placeholder_title'] }}
-                                        </p>
-                                        <p class="mt-1 text-xs text-zinc-500">
-                                            {{ $video['placeholder_subtitle'] }}
+                        <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-start">
+                            <div class="lg:col-span-7">
+                                <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                                    <div class="flex h-36 w-28 shrink-0 flex-col items-center justify-center rounded-xl border border-sage-200 bg-sage-100/80 px-3 text-center text-sage-700">
+                                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                                            <line x1="8" y1="21" x2="16" y2="21" />
+                                            <line x1="12" y1="17" x2="12" y2="21" />
+                                        </svg>
+                                        <span class="mt-2 text-xs font-semibold text-sage-800">Slide PDF</span>
+                                        <span class="mt-0.5 text-[11px] text-sage-700/80">9 Halaman</span>
+                                    </div>
+
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="text-xl font-bold leading-snug tracking-tight text-zinc-950">
+                                            {{ $presentation['title'] }}
+                                        </h3>
+                                        <p class="mt-2 text-xs leading-relaxed text-zinc-500">
+                                            {{ $presentation['sub_info'] }}
                                         </p>
                                     </div>
-                                @endif
+                                </div>
+
+                                <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                    <button
+                                        type="button"
+                                        data-open-presentation
+                                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-sage-400 hover:bg-sage-50 hover:text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400/50"
+                                    >
+                                        <svg class="h-4 w-4 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                        <span>View Presentation</span>
+                                    </button>
+
+                                    <a
+                                        href="{{ $presentationDownloadUrl }}"
+                                        download="ppt_etika_profesi_kelompok_3.pdf"
+                                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-800"
+                                    >
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <polyline points="7 10 12 15 17 10" />
+                                            <line x1="12" y1="15" x2="12" y2="3" />
+                                        </svg>
+                                        <span>Download Presentation (PDF)</span>
+                                    </a>
+                                </div>
                             </div>
 
-                            <h4 class="mt-5 text-xl font-bold leading-snug tracking-tight text-zinc-950">
-                                {{ $video['title'] }}
-                            </h4>
+                            <div class="rounded-xl border border-zinc-200/80 bg-canvas p-5 lg:col-span-5">
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Deskripsi Presentasi</p>
+                                <p class="mt-2 text-sm leading-relaxed text-zinc-600">
+                                    {{ $presentation['description'] }}
+                                </p>
+                            </div>
+                        </div>
+                    </article>
 
+                    {{-- B. Video Wawancara Proyek (YouTube) --}}
+                    <article class="academic-card academic-card-hover p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-zinc-200/80 pb-4">
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-sage-700">
+                                {{ $video['label'] }}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-sage-200 bg-sage-50 px-3 py-1 text-xs font-semibold text-sage-800">
+                                <svg class="h-3.5 w-3.5 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                                {{ $video['date'] }}
+                            </span>
+                        </div>
+
+                        <h3 class="mt-5 text-xl font-bold leading-snug tracking-tight text-zinc-950 sm:text-2xl">
+                            {{ $video['title'] }}
+                        </h3>
+
+                        <div class="mt-5 aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950">
+                            <iframe
+                                src="{{ $video['youtube_embed_url'] }}"
+                                title="{{ $video['title'] }}"
+                                class="h-full w-full"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+
+                        <div class="mt-4">
                             <a
                                 href="{{ $video['youtube_watch_url'] }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-sage-400 hover:bg-sage-50 hover:text-sage-800"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-sage-400 hover:bg-sage-50 hover:text-sage-800 sm:w-auto"
                             >
                                 <svg class="h-4 w-4 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="2" y="5" width="20" height="14" rx="4" />
@@ -458,64 +533,58 @@
                                 </svg>
                                 <span>Watch on YouTube</span>
                             </a>
+                        </div>
 
-                            <div class="mt-5 border-t border-zinc-200/80 pt-5">
-                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Deskripsi Video</p>
-                                <p class="mt-2 text-sm leading-relaxed text-zinc-600">
-                                    {{ $video['description'] }}
-                                </p>
-                            </div>
-                        </article>
-                    </div>
+                        <div class="mt-5 border-t border-zinc-200/80 pt-5">
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Deskripsi Video</p>
+                            <p class="mt-2 text-sm leading-relaxed text-zinc-600 sm:text-[15px] sm:leading-7">
+                                {{ $video['description'] }}
+                            </p>
+                        </div>
+                    </article>
 
-                    {{-- Laporan Proyek Riset --}}
-                    <div class="flex flex-col">
-                        <h3 class="mb-3 text-sm font-bold tracking-tight text-zinc-900 sm:text-base">
-                            {{ $report['heading'] }}
-                        </h3>
+                    {{-- C. Laporan Akhir Proyek Riset (Dokumen Word) --}}
+                    <article class="academic-card academic-card-hover p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-zinc-200/80 pb-4">
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-sage-700">
+                                {{ $report['label'] }}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-sage-200 bg-sage-50 px-3 py-1 text-xs font-semibold text-sage-800">
+                                <svg class="h-3.5 w-3.5 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                                {{ $report['date'] }}
+                            </span>
+                        </div>
 
-                        <article class="academic-card academic-card-hover flex flex-col p-6">
-                            <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-                                <div class="flex h-36 w-28 shrink-0 flex-col items-center justify-center rounded-xl border border-sage-200 bg-sage-100/80 px-3 text-center text-sage-700">
-                                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                        <polyline points="14 2 14 8 20 8" />
-                                        <line x1="16" y1="13" x2="8" y2="13" />
-                                        <line x1="16" y1="17" x2="8" y2="17" />
-                                    </svg>
-                                    <span class="mt-2 text-xs font-medium text-sage-800">Cover Laporan</span>
-                                </div>
-
-                                <div class="min-w-0 flex-1">
-                                    <h4 class="text-xl font-bold leading-snug tracking-tight text-zinc-950">
-                                        {{ $report['title'] }}
-                                    </h4>
-                                    <p class="mt-2.5 text-xs leading-relaxed text-zinc-500">
-                                        {{ $report['sub_info_line_1'] }} · {{ $report['sub_info_line_2'] }}
-                                    </p>
-                                </div>
-                            </div>
-
-                            @php
-                                $isExternalDownload = ! empty($report['download_url']) && str_starts_with($report['download_url'], 'http');
-                                $downloadHref = $isExternalDownload ? $report['download_url'] : route('portfolio.report.download');
-                            @endphp
-
-                            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                @if (! empty($report['view_url']))
-                                    <a
-                                        href="{{ $report['view_url'] }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-sage-400 hover:bg-sage-50 hover:text-sage-800"
-                                    >
-                                        <svg class="h-4 w-4 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                                            <circle cx="12" cy="12" r="3" />
+                        <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-start">
+                            <div class="lg:col-span-7">
+                                <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                                    <div class="flex h-36 w-28 shrink-0 flex-col items-center justify-center rounded-xl border border-sage-200 bg-sage-100/80 px-3 text-center text-sage-700">
+                                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                            <polyline points="14 2 14 8 20 8" />
+                                            <line x1="16" y1="13" x2="8" y2="13" />
+                                            <line x1="16" y1="17" x2="8" y2="17" />
                                         </svg>
-                                        <span>View Report</span>
-                                    </a>
-                                @else
+                                        <span class="mt-2 text-xs font-semibold text-sage-800">Cover Laporan</span>
+                                        <span class="mt-0.5 text-[11px] text-sage-700/80">DOCX</span>
+                                    </div>
+
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="text-xl font-bold leading-snug tracking-tight text-zinc-950">
+                                            {{ $report['title'] }}
+                                        </h3>
+                                        <p class="mt-2 text-xs leading-relaxed text-zinc-500">
+                                            {{ $report['sub_info_line_1'] }} · {{ $report['sub_info_line_2'] }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                     <button
                                         type="button"
                                         data-open-report
@@ -527,30 +596,30 @@
                                         </svg>
                                         <span>View Report</span>
                                     </button>
-                                @endif
 
-                                <a
-                                    href="{{ $downloadHref }}"
-                                    @if ($isExternalDownload) target="_blank" rel="noopener noreferrer" @else download @endif
-                                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-800"
-                                >
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                        <polyline points="7 10 12 15 17 10" />
-                                        <line x1="12" y1="15" x2="12" y2="3" />
-                                    </svg>
-                                    <span>Download Report</span>
-                                </a>
+                                    <a
+                                        href="{{ $reportDownloadUrl }}"
+                                        download="Laporan_UAS_Etika_Profesi_Kelompok_3.docx"
+                                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-800"
+                                    >
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <polyline points="7 10 12 15 17 10" />
+                                            <line x1="12" y1="15" x2="12" y2="3" />
+                                        </svg>
+                                        <span>Download Report (DOCX)</span>
+                                    </a>
+                                </div>
                             </div>
 
-                            <div class="mt-5 border-t border-zinc-200/80 pt-5">
+                            <div class="rounded-xl border border-zinc-200/80 bg-canvas p-5 lg:col-span-5">
                                 <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Deskripsi Laporan</p>
                                 <p class="mt-2 text-sm leading-relaxed text-zinc-600">
                                     {{ $report['description'] }}
                                 </p>
                             </div>
-                        </article>
-                    </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -654,24 +723,34 @@
                     </div>
                 </div>
 
-                {{-- Personal Journal --}}
-                <article class="academic-card mt-8 p-6 sm:p-8 lg:p-10">
-                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sage-600">{{ $reflection['journal']['eyebrow'] }}</p>
-                    <h3 class="mt-1.5 text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
-                        {{ $reflection['journal']['title'] }}
-                    </h3>
-                    <div class="mt-4 space-y-4 text-sm leading-relaxed text-zinc-600 sm:text-[15px] sm:leading-7">
-                        @foreach ($reflection['journal']['paragraphs'] as $paragraph)
-                            <p>{{ $paragraph }}</p>
-                        @endforeach
-                    </div>
-                    <div class="mt-6 border-t border-zinc-200/80 pt-5">
-                        <p class="text-sm font-bold text-zinc-900">{{ $home['identity']['nama_lengkap'] }}</p>
-                        <p class="text-xs text-zinc-500">
-                            NIM {{ $home['identity']['nim'] }} · {{ $home['identity']['prodi_fakultas'] }} · {{ $home['identity']['universitas'] }}
-                        </p>
-                    </div>
-                </article>
+                {{-- Structured Reflection Sections (3 Rubric Sub-sections) --}}
+                <div class="mt-10 space-y-5">
+                    @foreach ($reflection['sections'] as $section)
+                        <article class="academic-card academic-card-hover p-6 sm:p-8">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <h3 class="text-lg font-bold tracking-tight text-zinc-950 sm:text-xl">
+                                    {{ $section['title'] }}
+                                </h3>
+                                <p class="text-sm italic font-medium text-sage-700">
+                                    {{ $section['subtitle'] }}
+                                </p>
+                            </div>
+                            <div class="mt-3.5 space-y-3 text-sm leading-relaxed text-zinc-600 sm:text-[15px] sm:leading-7">
+                                @foreach ($section['paragraphs'] as $paragraph)
+                                    <p>{{ $paragraph }}</p>
+                                @endforeach
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                {{-- Closing Academic Signature --}}
+                <div class="mt-8 border-t border-zinc-200/80 pt-5 text-center sm:text-left">
+                    <p class="text-sm font-bold text-zinc-900">{{ $home['identity']['nama_lengkap'] }}</p>
+                    <p class="text-xs text-zinc-500">
+                        NIM {{ $home['identity']['nim'] }} · {{ $home['identity']['prodi_fakultas'] }} · {{ $home['identity']['universitas'] }}
+                    </p>
+                </div>
             </div>
         </section>
     </main>
@@ -858,6 +937,105 @@
     </div>
 
     {{-- =================================================================
+         INTERACTIVE MODAL: DRAFT PRESENTATION SLIDE PREVIEW ("View Presentation")
+         ================================================================= --}}
+    <div
+        id="presentation-modal"
+        class="fixed inset-0 z-50 hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="presentation-modal-title"
+    >
+        <div id="presentation-modal-backdrop" class="modal-backdrop fixed inset-0 bg-zinc-950/50 backdrop-blur-xs"></div>
+
+        <div class="fixed inset-0 flex items-center justify-center p-4 sm:p-6">
+            <div class="modal-panel relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl">
+                <div class="flex items-start justify-between gap-4 border-b border-zinc-200/80 bg-canvas px-6 py-5">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-sage-700">
+                            {{ $presentation['label'] }} · {{ $presentation['date'] }}
+                        </p>
+                        <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                            {{ $presentation['sub_info'] }}
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        data-close-presentation
+                        aria-label="Tutup pratinjau presentasi"
+                        class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-500 transition-colors hover:border-sage-300 hover:bg-sage-50 hover:text-sage-800"
+                    >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M6 6l12 12M18 6l-12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="overflow-y-auto px-6 py-6 sm:px-8">
+                    <h3 id="presentation-modal-title" class="text-xl font-bold leading-snug tracking-tight text-zinc-950 sm:text-2xl">
+                        {{ $presentation['title'] }}
+                    </h3>
+
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+                        {{ $presentation['description'] }}
+                    </p>
+
+                    <div class="mt-6 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-sage-800">Ringkasan 9 Slide Presentasi</h4>
+                        @foreach ($presentation['slides'] as $slide)
+                            <div class="rounded-xl border border-zinc-200/80 bg-canvas p-4">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="rounded-md bg-sage-100 px-2 py-0.5 font-mono text-[11px] font-bold text-sage-800">
+                                        {{ $slide['number'] }}
+                                    </span>
+                                    <h5 class="text-sm font-bold text-zinc-900">{{ $slide['title'] }}</h5>
+                                </div>
+                                <p class="mt-1.5 text-xs leading-relaxed text-zinc-600 sm:text-sm">
+                                    {{ $slide['summary'] }}
+                                </p>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/80 bg-canvas px-6 py-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a
+                            href="{{ $presentationDownloadUrl }}"
+                            download="ppt_etika_profesi_kelompok_3.pdf"
+                            class="inline-flex items-center gap-2 rounded-xl bg-sage-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sage-800"
+                        >
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            <span>Download Presentation (PDF)</span>
+                        </a>
+                        <a
+                            href="{{ $presentationDownloadUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-sage-300 hover:bg-sage-50"
+                        >
+                            Buka PDF
+                        </a>
+                    </div>
+
+                    <button
+                        type="button"
+                        data-close-presentation
+                        class="cursor-pointer rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-sage-300 hover:bg-sage-50"
+                    >
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- =================================================================
          INTERACTIVE MODAL: RESEARCH REPORT PREVIEW ("View Report")
          ================================================================= --}}
     <div
@@ -874,7 +1052,9 @@
             <div class="modal-panel relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl">
                 <div class="flex items-start justify-between gap-4 border-b border-zinc-200/80 bg-canvas px-6 py-5">
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-sage-700">{{ $report['heading'] }}</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-sage-700">
+                            {{ $report['label'] }} · {{ $report['date'] }}
+                        </p>
                         <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
                             {{ $report['sub_info_line_1'] }} · {{ $report['sub_info_line_2'] }}
                         </p>
@@ -899,24 +1079,23 @@
                     <div class="mt-4 rounded-xl border border-zinc-200/80 bg-canvas p-4 text-xs leading-relaxed text-zinc-600">
                         <p class="font-semibold text-zinc-900">{{ $home['identity']['nama_lengkap'] }} (NIM {{ $home['identity']['nim'] }}) · Kelompok 3</p>
                         <p class="mt-0.5">{{ $home['identity']['prodi_fakultas'] }} · {{ $home['identity']['universitas'] }}</p>
-                        <p class="mt-0.5">Mata Kuliah: {{ $home['identity']['mata_kuliah'] }} · Dosen Pengampu: Dr. Susy Tan, S.H., M.H., M.Th.</p>
+                        <p class="mt-0.5">Mata Kuliah: {{ $home['identity']['mata_kuliah'] }} (KEA3114) · Dosen Pengampu: Dr. Susy Tan, S.H., M.H., M.Th.</p>
                     </div>
 
                     <div class="mt-6 space-y-5">
                         <div>
-                            <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500">Deskripsi Laporan</h4>
+                            <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500">Ringkasan Laporan Akhir</h4>
                             <p class="mt-2 text-sm leading-relaxed text-zinc-700 sm:text-[15px] sm:leading-7">
                                 {{ $report['description'] }}
                             </p>
                         </div>
 
                         <div class="rounded-xl border border-sage-200 bg-sage-50/75 p-5">
-                            <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-sage-800">Pokok Pembahasan</h4>
+                            <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-sage-800">Pokok Pembahasan &amp; Landasan Analisis</h4>
                             <ul class="mt-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-zinc-700">
-                                <li>Identifikasi risiko pekerjaan dan potensi bahaya K3 yang dihadapi dokter di rumah sakit pemerintah dan swasta.</li>
-                                <li>Analisis dilema etika profesi dalam pengambilan keputusan klinis serta keselamatan kerja.</li>
-                                <li>Keterkaitan penerapan prinsip K3, perlindungan tenaga kesehatan, dan keselamatan pasien.</li>
-                                <li>Refleksi dan rekomendasi penguatan budaya keselamatan serta integritas profesional.</li>
+                                @foreach ($report['key_points'] as $point)
+                                    <li>{{ $point }}</li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
@@ -924,8 +1103,8 @@
 
                 <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/80 bg-canvas px-6 py-4">
                     <a
-                        href="{{ $downloadHref }}"
-                        @if ($isExternalDownload) target="_blank" rel="noopener noreferrer" @else download @endif
+                        href="{{ $reportDownloadUrl }}"
+                        download="Laporan_UAS_Etika_Profesi_Kelompok_3.docx"
                         class="inline-flex items-center gap-2 rounded-xl bg-sage-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sage-800"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -933,7 +1112,7 @@
                             <polyline points="7 10 12 15 17 10" />
                             <line x1="12" y1="15" x2="12" y2="3" />
                         </svg>
-                        <span>Download Report (.docx)</span>
+                        <span>Download Report (DOCX)</span>
                     </a>
 
                     <button

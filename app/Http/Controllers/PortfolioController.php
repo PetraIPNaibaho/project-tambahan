@@ -34,7 +34,7 @@ class PortfolioController extends Controller
 
         $relativePath = is_string($downloadUrl) && $downloadUrl !== ''
             ? ltrim($downloadUrl, '/')
-            : 'documents/Laporan-Proyek-Riset-Kelompok-3-Etika-Profesi.docx';
+            : 'files/Laporan_UAS_Etika_Profesi_Kelompok_3.docx';
 
         $filePath = public_path($relativePath);
 

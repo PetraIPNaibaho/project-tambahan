@@ -66,8 +66,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const syncBodyScroll = () => {
         const assignmentOpen = assignmentModal && !assignmentModal.classList.contains('hidden');
         const lightboxOpen = lightboxModal && !lightboxModal.classList.contains('hidden');
+        const presentationOpen = presentationModal && !presentationModal.classList.contains('hidden');
         const reportOpen = reportModal && !reportModal.classList.contains('hidden');
-        document.body.classList.toggle('overflow-hidden', Boolean(assignmentOpen || lightboxOpen || reportOpen));
+        document.body.classList.toggle('overflow-hidden', Boolean(assignmentOpen || lightboxOpen || presentationOpen || reportOpen));
     };
 
     // 3. Learning Materials Assignment Modal
@@ -245,7 +246,31 @@ document.addEventListener('DOMContentLoaded', () => {
         renderLightbox(nextIdx);
     });
 
-    // 5. Research Report Preview Modal
+    // 5. Draft Presentation Preview Modal
+    const presentationModal = document.getElementById('presentation-modal');
+    const presentationBackdrop = document.getElementById('presentation-modal-backdrop');
+    const presentationOpenBtns = document.querySelectorAll('[data-open-presentation]');
+    const presentationCloseBtns = document.querySelectorAll('[data-close-presentation]');
+
+    const openPresentationModal = () => {
+        if (!presentationModal) return;
+        presentationModal.classList.remove('hidden');
+        presentationModal.setAttribute('aria-hidden', 'false');
+        syncBodyScroll();
+    };
+
+    const closePresentationModal = () => {
+        if (!presentationModal) return;
+        presentationModal.classList.add('hidden');
+        presentationModal.setAttribute('aria-hidden', 'true');
+        syncBodyScroll();
+    };
+
+    presentationOpenBtns.forEach((btn) => btn.addEventListener('click', openPresentationModal));
+    presentationCloseBtns.forEach((btn) => btn.addEventListener('click', closePresentationModal));
+    presentationBackdrop?.addEventListener('click', closePresentationModal);
+
+    // 6. Research Report Preview Modal
     const reportModal = document.getElementById('report-modal');
     const reportBackdrop = document.getElementById('report-modal-backdrop');
     const reportOpenBtns = document.querySelectorAll('[data-open-report]');
@@ -275,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
             closeMobileMenu();
             closeAssignmentModal();
             closeLightbox();
+            closePresentationModal();
             closeReportModal();
         } else if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
             if (e.key === 'ArrowLeft') lightboxPrevBtn?.click();

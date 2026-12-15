@@ -179,30 +179,92 @@ return [
     'projects' => [
         'subtitle' => 'From Learning to Practice',
         'intro_paragraphs' => [
-            'Sebagai bagian dari mata kuliah Etika Profesi, kelompok kami mendapat tugas untuk membahas etika profesi serta keselamatan dan kesehatan kerja dokter di rumah sakit swasta dan pemerintah.',
-            'Melalui tugas ini, kami mencoba memahami bagaimana prinsip etika dan K3 diterapkan dalam lingkungan pelayanan kesehatan, termasuk tanggung jawab profesional serta berbagai risiko yang dihadapi dokter dalam menjalankan pekerjaannya.',
-            'Proyek ini disajikan dalam bentuk video dan laporan tertulis.',
+            'Sebagai bagian dari mata kuliah Etika Profesi (KEA3114), Kelompok 3 mengkaji penerapan etika profesi serta Keselamatan dan Kesehatan Kerja (K3) dokter di rumah sakit negeri dan swasta melalui wawancara dengan dua narasumber dokter serta studi dokumen kasus.',
+            'Dokumentasi proyek disajikan secara berurutan mulai dari presentasi draf & proposal riset, video wawancara YouTube, hingga laporan akhir proyek riset.',
+        ],
+        'draft_presentation' => [
+            'heading' => 'Presentasi Draf & Proposal Riset',
+            'label' => 'GROUP 03 — DRAFT PRESENTATION',
+            'date' => '26 Oktober 2026',
+            'title' => 'Analisis Etika Profesi dalam Pengambilan Keputusan K3: Perbandingan Dokter di Sektor Negeri dan Swasta',
+            'sub_info' => 'Slide Presentasi Draf Kelompok 3 · Program Studi K3 Universitas Matana (PDF, 9 Halaman)',
+            'description' => 'Presentasi draf ini memaparkan rancangan penelitian kualitatif Kelompok 3 mengenai perbandingan risiko K3, alur pengambilan keputusan dalam kondisi berisiko, perbedaan sistem fasilitas (informed consent digital vs kertas, pengawasan K3/PPI, serta mekanisme pelaporan near miss), hingga studi kasus percikan darah, triase IGD, dan permintaan prioritas pasien pada dokter rumah sakit negeri dan swasta.',
+            'download_url' => 'files/ppt_etika_profesi_kelompok_3.pdf',
+            'slides' => [
+                [
+                    'number' => 'Slide 01',
+                    'title' => 'Judul & Identitas Kelompok',
+                    'summary' => 'Analisis Etika Profesi dalam Pengambilan Keputusan K3: Perbandingan Dokter di Sektor Negeri dan Swasta — Kelompok 3, Program Studi K3 Universitas Matana (2026).',
+                ],
+                [
+                    'number' => 'Slide 02',
+                    'title' => 'Latar Belakang & Rumusan Masalah',
+                    'summary' => 'Memaparkan tanggung jawab ganda dokter atas keselamatan pasien dan dirinya sendiri, keragaman risiko K3 (biologis, kimia, fisik, ergonomi, cedera, psikososial), serta 3 rumusan masalah utama perbandingan sektor negeri dan swasta.',
+                ],
+                [
+                    'number' => 'Slide 03',
+                    'title' => 'Metode Penelitian (Wawancara Semi-Terstruktur)',
+                    'summary' => 'Desain deskriptif kualitatif dengan teknik wawancara semi-terstruktur kepada 1 dokter rumah sakit swasta dan 1 dokter rumah sakit negeri melalui tahapan: Wawancara → Pengelompokan Tema → Perbandingan → Analisis Etika.',
+                ],
+                [
+                    'number' => 'Slide 04',
+                    'title' => 'Hasil Wawancara: Risiko K3 yang Dihadapi',
+                    'summary' => 'Membandingkan paparan darah/cairan tubuh, tertusuk jarum/benda tajam, beban kerja & kelelahan, risiko ergonomi, tekanan psikososial dari pasien/keluarga, hingga ketersediaan APD di kedua sektor.',
+                ],
+                [
+                    'number' => 'Slide 05',
+                    'title' => 'Pengambilan Keputusan dalam Kondisi Berisiko',
+                    'summary' => 'Menunjukkan persamaan alur pengambilan keputusan pada dokter swasta dan negeri: SOP → Penilaian Keselamatan → Koordinasi (DPJP/residen/tim PPI) → Tindakan → Dokumentasi/Pelaporan.',
+                ],
+                [
+                    'number' => 'Slide 06',
+                    'title' => 'Etika Profesi & Perbedaan Sistem Fasilitas',
+                    'summary' => 'Mengaitkan prinsip Beneficence, Non-maleficence, Justice, dan Tanggung Jawab Profesional dengan perbedaan fasilitas: informed consent digital/tablet vs formulir kertas, pengawasan K3/PPI, serta mekanisme pelaporan near miss.',
+                ],
+                [
+                    'number' => 'Slide 07',
+                    'title' => 'Studi Kasus A & B dari Wawancara',
+                    'summary' => 'Kasus A (Percikan Darah — Dokter Swasta): pentingnya kesesuaian APD pelindung mata saat menjahit luka. Kasus B (Triase IGD & Tekanan Keluarga — Dokter Negeri): prioritas klinis triase berdasarkan Justice, Beneficence, dan Non-maleficence.',
+                ],
+                [
+                    'number' => 'Slide 08',
+                    'title' => 'Kasus Pembanding: Permintaan Prioritas Pasien',
+                    'summary' => 'Analisis tekanan permintaan prioritas dengan membawa nama orang penting melalui alur: Tekanan dari pihak luar → Verifikasi jalur resmi → Penilaian klinis → Keputusan adil → Dokumentasi/koordinasi.',
+                ],
+                [
+                    'number' => 'Slide 09',
+                    'title' => 'Kesimpulan Utama',
+                    'summary' => 'Menegaskan bahwa K3 pada profesi dokter tidak hanya berkaitan dengan APD, tetapi juga sistem kerja, komunikasi, pengambilan keputusan, dan tanggung jawab etis profesional.',
+                ],
+            ],
         ],
         'video_project' => [
-            'heading' => 'Video Project',
-            'label' => 'GROUP 03 — ETIKA PROFESI',
-            'title' => 'Etika Profesi dan K3 Dokter di Rumah Sakit Swasta dan Pemerintah',
-            'description' => 'Melalui wawancara bersama dua dokter, kami mencoba memahami pengalaman mereka dalam menghadapi risiko pekerjaan dan berbagai dilema etika di lingkungan rumah sakit. Pembahasan dalam video ini juga mencakup penerapan K3 serta pertimbangan dokter dalam mengambil keputusan ketika menghadapi situasi yang berisiko.',
+            'heading' => 'Video Wawancara Proyek (YouTube)',
+            'label' => 'GROUP 03 — INTERVIEW VIDEO',
+            'date' => '14 Desember 2026',
+            'title' => 'UAS-ETIKA PROFESI K3 KEL 3 — Etika Profesi dan K3 Dokter di Rumah Sakit Swasta dan Pemerintah',
+            'description' => 'Proyek ini membahas bagaimana dokter di rumah sakit negeri dan swasta menghadapi berbagai risiko Keselamatan dan Kesehatan Kerja (K3) selama menjalankan tugasnya. Pembahasan dilakukan melalui wawancara dengan dua dokter dari sektor yang berbeda. Dari hasil wawancara, kami mengidentifikasi risiko yang dihadapi, cara dokter mengambil keputusan dalam situasi berisiko, serta hal-hal yang menjadi pertimbangan dalam menjaga keselamatan pasien dan tenaga kesehatan. Hasilnya kemudian dibandingkan dan dikaitkan dengan prinsip etika profesi, seperti Beneficence, Non-maleficence, dan Justice. Melalui proyek ini, kami ingin melihat bahwa penerapan K3 dalam profesi dokter bukan hanya tentang penggunaan APD atau mengikuti SOP, tetapi juga berkaitan dengan tanggung jawab, komunikasi, dan pertimbangan etis dalam setiap keputusan yang diambil.',
             'youtube_embed_url' => 'https://www.youtube.com/embed/ncdB_wMX9-o',
-            'youtube_watch_url' => 'https://www.youtube.com/watch?v=ncdB_wMX9-o',
+            'youtube_watch_url' => 'https://youtu.be/ncdB_wMX9-o?si=FzQ65FuuMbf1WUvn',
             'placeholder_title' => 'VIDEO PROJECT',
             'placeholder_subtitle' => 'Tempat memasukkan video YouTube',
         ],
         'report_project' => [
-            'heading' => 'Laporan Proyek Riset',
-            'label' => 'GROUP 03 — ACADEMIC REPORT',
+            'heading' => 'Laporan Akhir Proyek Riset',
+            'label' => 'GROUP 03 — FINAL RESEARCH REPORT',
+            'date' => '14 Desember 2026',
             'title' => 'Analisis Dilema Etika Profesi dalam Pengambilan Keputusan K3: Pengalaman Dokter di Rumah Sakit Pemerintah dan Swasta',
-            'sub_info_line_1' => 'Laporan Akhir Proyek Riset',
-            'sub_info_line_2' => 'Microsoft Word Document · 2026',
-            'description' => 'Laporan ini disusun berdasarkan hasil wawancara dengan kedua narasumber. Di dalamnya, kami membahas risiko pekerjaan yang dihadapi dokter, dilema etika dalam pengambilan keputusan, serta keterkaitannya dengan penerapan K3 di lingkungan rumah sakit.',
-            // Ganti dengan tautan Google Drive atau ganti file di public/documents/ sesuai file laporan akhir
+            'sub_info_line_1' => 'Laporan Akhir Proyek Riset · Mata Kuliah Etika Profesi (KEA3114)',
+            'sub_info_line_2' => 'Microsoft Word Document',
+            'description' => 'Laporan akhir ini disusun berdasarkan hasil wawancara dengan dr. Wanda (rumah sakit swasta) dan dr. Nadia (rumah sakit pemerintah/rujukan) serta studi dokumen kasus RSUD Sekayu, yang dianalisis menggunakan prinsip etika profesi, KODEKI, UU No. 1 Tahun 1970, UU No. 17 Tahun 2023 tentang Kesehatan, Permenkes No. 66 Tahun 2016 tentang K3RS, dan Permenkes No. 27 Tahun 2017.',
             'view_url' => null,
-            'download_url' => 'documents/Laporan-Proyek-Riset-Kelompok-3-Etika-Profesi.docx',
+            'download_url' => 'files/Laporan_UAS_Etika_Profesi_Kelompok_3.docx',
+            'key_points' => [
+                'Wawancara mendalam bersama dr. Wanda (rumah sakit swasta) dan dr. Nadia (rumah sakit pemerintah/rujukan) serta studi dokumen kasus RSUD Sekayu.',
+                'Analisis risiko K3 dokter (paparan biologis & benda tajam, ergonomi, beban kerja, tekanan psikososial, dan ketersediaan APD).',
+                'Pemetaan alur pengambilan keputusan berisiko serta perbandingan sistem fasilitas, informed consent, K3/PPI, dan pelaporan near miss.',
+                'Telaah normatif & etis berdasarkan prinsip Beneficence, Non-maleficence, Justice, KODEKI, UU No. 1 Tahun 1970, UU No. 17 Tahun 2023 tentang Kesehatan, Permenkes No. 66 Tahun 2016 tentang K3RS, dan Permenkes No. 27 Tahun 2017.',
+            ],
         ],
     ],
 
@@ -264,14 +326,31 @@ return [
                 'description' => 'Memahami dampak dari setiap keputusan.',
             ],
         ],
-        'journal' => [
-            'eyebrow' => 'MY PERSONAL JOURNAL',
-            'title' => 'A Lesson Beyond the Classroom',
-            'paragraphs' => [
-                'Selama mengikuti mata kuliah Etika Profesi, saya mulai memahami bahwa pengetahuan dan kemampuan dalam bidang K3 perlu diimbangi dengan sikap serta tanggung jawab dalam menjalankan pekerjaan.',
-                'Dari beberapa studi kasus yang dibahas selama perkuliahan, saya menyadari bahwa suatu kecelakaan terkadang berawal dari hal-hal yang sebenarnya sudah diketahui, tetapi dianggap biasa atau kurang diperhatikan. Hal ini membuat saya berpikir tentang pentingnya keberanian untuk menyampaikan pendapat ketika menemukan sesuatu yang berpotensi membahayakan orang lain.',
-                'Pengalaman melakukan wawancara dengan dokter dari rumah sakit pemerintah dan swasta juga memberikan saya sudut pandang baru. Mendengar pengalaman narasumber membuat saya memahami bahwa penerapan etika dan K3 di dunia kerja tidak selalu sesederhana teori yang dipelajari di kelas. Ada keterbatasan, tekanan, dan berbagai kondisi yang perlu dipertimbangkan sebelum mengambil keputusan.',
-                'Saya juga belajar dari proses pengerjaan tugas kelompok.',
+        'sections' => [
+            [
+                'number' => '01',
+                'title' => '01. Lessons Learned',
+                'subtitle' => 'What I Learned About Professional Ethics',
+                'paragraphs' => [
+                    'Melalui proyek wawancara dengan dokter dari rumah sakit negeri dan swasta, saya mendapat gambaran bahwa penerapan K3 di lapangan tidak selalu berjalan sesuai kondisi ideal. Ada berbagai hal yang perlu dipertimbangkan, mulai dari keterbatasan fasilitas, beban kerja, hingga tekanan dalam memberikan pelayanan. Dari pengalaman ini, saya memahami bahwa etika profesi bukan hanya tentang mengikuti aturan, tetapi juga tentang bagaimana seseorang mempertimbangkan keselamatan dan bertanggung jawab atas keputusan yang diambil.',
+                ],
+            ],
+            [
+                'number' => '02',
+                'title' => '02. My Contribution',
+                'subtitle' => 'My Role in the Group Project',
+                'paragraphs' => [
+                    'Dalam proyek kelompok ini, saya terlibat dalam mengolah hasil wawancara, merapikan jawaban narasumber, menyusun laporan berdasarkan informasi yang telah dikumpulkan, serta membantu menyiapkan materi presentasi. Proses pengerjaan ini mengajarkan saya untuk lebih teliti dalam mengolah informasi dan memastikan pembahasan tetap sesuai dengan hasil wawancara. Saya juga belajar bahwa komunikasi dan kerja sama memiliki peran penting dalam menyelesaikan sebuah proyek kelompok.',
+                ],
+            ],
+            [
+                'number' => '03',
+                'title' => '03. My Professional Values',
+                'subtitle' => 'The Values I Will Carry Forward',
+                'paragraphs' => [
+                    'Sebagai mahasiswa K3, saya ingin membawa nilai integritas, tanggung jawab, kejujuran, dan independensi ketika nantinya memasuki dunia kerja. Saya ingin belajar untuk tetap objektif dalam menilai suatu kondisi, berani menyampaikan temuan, serta tidak mengabaikan keselamatan karena tuntutan pekerjaan atau kepentingan tertentu.',
+                    'Bagi saya, menjadi seorang profesional K3 bukan hanya tentang menemukan potensi bahaya, tetapi juga memahami bagaimana risiko tersebut dapat dicegah agar setiap orang dapat bekerja dengan aman dan sehat.',
+                ],
             ],
         ],
     ],

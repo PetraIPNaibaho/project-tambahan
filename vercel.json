@@ -13,7 +13,7 @@
       "dest": "/build/$1"
     },
     {
-      "src": "/(css|js|images|img|assets|documents)/(.*)",
+      "src": "/(css|js|images|img|assets|documents|files)/(.*)",
       "dest": "/$1/$2"
     },
     {
